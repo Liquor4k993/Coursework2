@@ -8,7 +8,6 @@ import java.util.Set;
 
 /**
  * Репозиторий для хранения вопросов по Java
- * Использует HashSet для автоматического исключения дубликатов
  */
 @Repository  // Аннотация Spring для обозначения компонента репозитория
 public class JavaQuestionRepository implements QuestionRepository {
@@ -18,7 +17,6 @@ public class JavaQuestionRepository implements QuestionRepository {
 
     /**
      * Добавляет вопрос в хранилище
-     * HashSet.add() возвращает true, если элемент был добавлен (не было дубликата)
      */
     @Override
     public Question add(Question question) {
@@ -28,7 +26,6 @@ public class JavaQuestionRepository implements QuestionRepository {
 
     /**
      * Удаляет вопрос из хранилища
-     * HashSet.remove() возвращает true, если элемент был удален
      */
     @Override
     public Question remove(Question question) {
@@ -40,7 +37,6 @@ public class JavaQuestionRepository implements QuestionRepository {
 
     /**
      * Возвращает неизменяемую копию множества вопросов
-     * Это защищает внутренние данные от изменений извне
      */
     @Override
     public Set<Question> getAll() {

@@ -9,7 +9,6 @@ import java.util.Set;
 
 /**
  * Сервис для работы с математическими вопросами
- * Полностью аналогичен JavaQuestionService, но для математики
  */
 @Service
 @Qualifier("mathQuestionService")

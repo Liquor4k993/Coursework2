@@ -9,7 +9,6 @@ import java.util.Set;
 
 /**
  * Сервис для работы с вопросами по Java
- * Реализует бизнес-логику для Java вопросов
  */
 @Service  // Аннотация Spring для обозначения компонента сервиса
 @Qualifier("javaQuestionService")  // Квалификатор для различения бинов
@@ -20,7 +19,6 @@ public class JavaQuestionService implements QuestionService {
 
     /**
      * Конструктор с внедрением зависимости репозитория
-     * @param repository репозиторий Java вопросов
      */
     public JavaQuestionService(JavaQuestionRepository repository) {
         this.repository = repository;
@@ -28,7 +26,6 @@ public class JavaQuestionService implements QuestionService {
 
     /**
      * Добавляет вопрос по тексту вопроса и ответа
-     * Создает объект Question и передает в репозиторий
      */
     @Override
     public Question add(String question, String answer) {
@@ -61,11 +58,6 @@ public class JavaQuestionService implements QuestionService {
 
     /**
      * Возвращает случайный вопрос
-     * Алгоритм:
-     * 1. Получаем все вопросы
-     * 2. Если вопросов нет, возвращаем null
-     * 3. Генерируем случайный индекс от 0 до размера коллекции
-     * 4. Пропускаем нужное количество элементов и берем первый
      */
     @Override
     public Question getRandomQuestion() {

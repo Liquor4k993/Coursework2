@@ -17,7 +17,6 @@ import static org.mockito.Mockito.*;
 
 /**
  * Тесты для JavaQuestionService
- * Используем Mockito для изоляции тестируемого сервиса от репозитория
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Тесты JavaQuestionService")

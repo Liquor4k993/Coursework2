@@ -8,7 +8,6 @@ import java.util.Set;
 
 /**
  * Репозиторий для хранения математических вопросов
- * Аналогичен JavaQuestionRepository, но для математики
  */
 @Repository
 public class MathQuestionRepository implements QuestionRepository {

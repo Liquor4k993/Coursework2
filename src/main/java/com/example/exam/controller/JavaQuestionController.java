@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Set;
 
 /**
- * REST контроллер для управления вопросами по Java
  * Предоставляет API для добавления, удаления и просмотра Java вопросов
  */
 @RestController  // Аннотация для создания REST API
@@ -18,7 +17,6 @@ public class JavaQuestionController {
 
     /**
      * Конструктор с внедрением Java сервиса вопросов
-     * @param questionService сервис Java вопросов
      */
     public JavaQuestionController(@Qualifier("javaQuestionService") QuestionService questionService) {
         this.questionService = questionService;
@@ -27,11 +25,6 @@ public class JavaQuestionController {
     /**
      * Добавление нового вопроса
      * HTTP метод: POST
-     * Пример: /exam/java/add?question=Что такое Java?&answer=Язык программирования
-     *
-     * @param question текст вопроса
-     * @param answer ответ на вопрос
-     * @return созданный объект вопроса
      */
     @PostMapping("/add")
     public Question addQuestion(@RequestParam String question, @RequestParam String answer) {
@@ -41,11 +34,6 @@ public class JavaQuestionController {
     /**
      * Удаление существующего вопроса
      * HTTP метод: DELETE
-     * Пример: /exam/java/remove?question=Что такое Java?&answer=Язык программирования
-     *
-     * @param question текст вопроса для удаления
-     * @param answer ответ вопроса для удаления
-     * @return удаленный объект вопроса
      */
     @DeleteMapping("/remove")
     public Question removeQuestion(@RequestParam String question, @RequestParam String answer) {
@@ -55,9 +43,6 @@ public class JavaQuestionController {
     /**
      * Получение всех вопросов
      * HTTP метод: GET
-     * Пример: /exam/java
-     *
-     * @return множество всех Java вопросов
      */
     @GetMapping
     public Set<Question> getAllQuestions() {
