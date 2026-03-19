@@ -4,7 +4,6 @@ import java.util.Objects;
 
 /**
  * Модель вопроса для экзамена
- * Содержит текст вопроса и правильный ответ
  */
 public class Question {
     private final String question;  // Текст вопроса
@@ -12,8 +11,6 @@ public class Question {
 
     /**
      * Конструктор для создания вопроса
-     * @param question текст вопроса
-     * @param answer ответ на вопрос
      */
     public Question(String question, String answer) {
         this.question = question;
@@ -22,7 +19,6 @@ public class Question {
 
     /**
      * Геттер для текста вопроса
-     * @return текст вопроса
      */
     public String getQuestion() {
         return question;
@@ -30,7 +26,6 @@ public class Question {
 
     /**
      * Геттер для ответа
-     * @return ответ на вопрос
      */
     public String getAnswer() {
         return answer;
@@ -38,7 +33,6 @@ public class Question {
 
     /**
      * Переопределение equals для сравнения объектов
-     * Два вопроса считаются равными, если у них совпадают question и answer
      */
     @Override
     public boolean equals(Object o) {
@@ -50,7 +44,7 @@ public class Question {
     }
 
     /**
-     * Переопределение hashCode для корректной работы в HashSet и HashMap
+     * Переопределение hashCode для корректной работы
      */
     @Override
     public int hashCode() {

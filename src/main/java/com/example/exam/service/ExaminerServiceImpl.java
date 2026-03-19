@@ -8,7 +8,6 @@ import java.util.*;
 
 /**
  * Реализация сервиса для формирования экзаменационных билетов
- * Комбинирует вопросы из разных предметов
  */
 @Service
 public class ExaminerServiceImpl implements ExaminerService {
@@ -22,8 +21,6 @@ public class ExaminerServiceImpl implements ExaminerService {
 
     /**
      * Конструктор с внедрением обоих сервисов вопросов
-     * @param javaQuestionService сервис Java вопросов
-     * @param mathQuestionService сервис математических вопросов
      */
     public ExaminerServiceImpl(
             @Qualifier("javaQuestionService") QuestionService javaQuestionService,
@@ -32,15 +29,6 @@ public class ExaminerServiceImpl implements ExaminerService {
         this.mathQuestionService = mathQuestionService;
     }
 
-    /**
-     * Получает указанное количество случайных уникальных вопросов
-     * Алгоритм:
-     * 1. Собираем все доступные вопросы из всех сервисов
-     * 2. Проверяем, что запрошенное количество не превышает доступное
-     * 3. Если amount = 0, возвращаем пустую коллекцию
-     * 4. Случайно выбираем вопросы из всех сервисов, пока не наберем нужное количество
-     * 5. Гарантируем уникальность вопросов (Set)
-     */
     @Override
     public Collection<Question> getQuestions(int amount) {
         // Собираем все доступные вопросы из всех предметов
@@ -77,7 +65,6 @@ public class ExaminerServiceImpl implements ExaminerService {
 
     /**
      * Вспомогательный метод для получения случайного вопроса из случайного сервиса
-     * @return случайный вопрос или null, если все сервисы пусты
      */
     private Question getRandomQuestionFromRandomService() {
         // Случайно выбираем, из какого сервиса взять вопрос

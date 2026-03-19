@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Collection;
 
 /**
- * REST контроллер для получения экзаменационных билетов
  * Формирует случайные наборы вопросов
  */
 @RestController
@@ -20,7 +19,6 @@ public class ExamController {
 
     /**
      * Конструктор с внедрением сервиса экзаменатора
-     * @param examinerService сервис для формирования билетов
      */
     public ExamController(ExaminerService examinerService) {
         this.examinerService = examinerService;
@@ -29,11 +27,6 @@ public class ExamController {
     /**
      * Получение случайных вопросов для экзамена
      * HTTP метод: GET
-     * Пример: /exam/get/5
-     *
-     * @param amount количество запрашиваемых вопросов (часть пути)
-     * @return коллекция случайных уникальных вопросов
-     * @throws com.example.exam.exception.InvalidAmountException если запрошено больше, чем есть
      */
     @GetMapping("/get/{amount}")
     public Collection<Question> getQuestions(@PathVariable int amount) {
